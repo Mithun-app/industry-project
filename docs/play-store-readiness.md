@@ -4,7 +4,7 @@
 
 The repository currently contains a static, sample-data interface and a document extraction library. It does not yet include a working retrieval/chat API, persistent user accounts or audit logs, production authorization, a native Android project, signed Android App Bundle, or a Play Console listing. The sample answer is for interface demonstration and must not be used to direct real maintenance work.
 
-The interface now has a responsive industrial theme, mobile navigation, keyboard focus indicators, a web app manifest, and an offline shell. Those features help with a browser-installable prototype; they do not make the app Play Store ready.
+The interface now has a responsive industrial theme, mobile navigation, keyboard focus indicators, a web app manifest, and an offline shell. Photo intake supports camera/gallery selection and local preview, but the `/api/diagnose-image` analysis service is not implemented; no AI diagnosis is produced. Those features help with a browser-installable prototype; they do not make the app Play Store ready.
 
 ## Required before a public release
 

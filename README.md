@@ -17,13 +17,14 @@ flowchart LR
 
 ## Prototype preview
 
-Serve the repository root over localhost to use the responsive prototype and its installable web-app shell:
+Install the backend and run the app on localhost:
 
 ```sh
-python3 -m http.server 8000
+python3 -m pip install -e 'backend[dev]'
+make dev
 ```
 
-Then open `http://localhost:8000/prototype.html`. Service workers and installation require localhost or HTTPS. The prototype uses sample content; chat retrieval and the secondary modules are not connected. See [Play Store readiness](docs/play-store-readiness.md) for release gaps.
+Open `http://localhost:8000/prototype.html`. FastAPI serves the prototype and `/api/chat` from one origin. The assistant searches the included sample documents and returns cited excerpts. Set `OLLAMA_MODEL` in `.env` to enable optional local answer synthesis. Without Ollama, the assistant uses retrieval-only responses. Service workers and installation require localhost or HTTPS. Photo diagnosis and secondary modules are not connected. See [Play Store readiness](docs/play-store-readiness.md) for release gaps.
 
 ## Phase 1 setup
 
@@ -40,16 +41,16 @@ For OCR of scanned PDFs and images, install the Tesseract executable for your OS
 
 ## Project layout
 
-- `backend/`: FastAPI application and ingestion implementation
+- `backend/`: FastAPI application, source-grounded assistant, and ingestion implementation
 - `ingestion/`: reserved for ingestion assets and pipeline operations
 - `sample_data/`: synthetic pump manual, safety SOP, SDS, and maintenance log
-- `tests/`: ingestion checks
+- `tests/`: ingestion and assistant retrieval checks
 - `eval/`: reserved for RAG evaluation
 - `docs/`: design and demo documentation
 
 ## Configuration
 
-No API keys or external model credentials are needed for Phase 1. Later phases will add documented environment variables in `.env.example`.
+Copy `.env.example` to `.env` only if you want to configure local Ollama synthesis. The assistant works without a model by returning source excerpts and citations; no API keys are required for that mode.
 
 ## Screenshots
 

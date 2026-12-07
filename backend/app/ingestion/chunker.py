@@ -17,6 +17,9 @@ def chunk_pages(pages: list[ParsedPage], metadata: DocumentMetadata,
         heading, current = page.section, []
         for line in page.text.splitlines():
             match = _HEADING.match(line)
+            is_numbered_sentence = bool(re.match(r"^\s*\d+(?:\.\d+)*\.\s+", line) and line.rstrip().endswith((".", "!", "?")))
+            if is_numbered_sentence:
+                match = None
             if match:
                 if current:
                     sections.append((heading, "\n".join(current).strip()))
