@@ -1,0 +1,6 @@
+date,plant,machine,work_order,symptom,root_cause,action,parts,downtime_hours
+2025-03-05,Chennai Utilities,P-101,WO-2481,Seal leakage 18 drops/minute,Scored shaft sleeve,Replaced seal cartridge and sleeve,CS-25; SL-25,3.5
+2025-04-19,Chennai Utilities,P-101,WO-2614,Low discharge pressure,Blocked suction strainer,Cleaned strainer and verified pressure,Filter basket,1.2
+2025-05-02,Chennai Utilities,M-101,WO-2670,Motor failed to start,Loose terminal connection,Applied LOTO and retorqued terminals,Terminal lug,2.0
+2025-06-11,Chennai Utilities,P-101,WO-2842,Seal leakage after overhaul,Seal faces contaminated during installation,Replaced CS-25 and retrained technician,CS-25,4.0
+2025-07-23,Chennai Utilities,P-101,WO-3011,High vibration 6.2 mm/s,Pipe strain and coupling misalignment,Corrected pipe supports and realigned coupling,Flexible coupling insert,5.5

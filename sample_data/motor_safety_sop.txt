@@ -1,0 +1,22 @@
+SOP-ELEC-004 — MOTOR ELECTRICAL ISOLATION AND LOCKOUT/TAGOUT
+Plant: Chennai Utilities | Applies to: Motors up to 690 V | Revision: 3 | 2025-01-15
+
+PURPOSE
+Prevent unexpected energization during inspection and maintenance.
+
+MANDATORY SAFETY RULES
+Only an authorized and trained electrician may isolate electrical equipment. Arc-rated PPE must be selected from the site electrical safety assessment. Never rely on a control switch, interlock, or indicator lamp as proof of isolation.
+
+ISOLATION STEPS
+1. Notify affected operators and identify every energy source, including auxiliary and back-feed supplies.
+2. Stop the equipment using its normal controls.
+3. Open the upstream disconnect. Apply a personal lock and danger tag. Each worker applies their own lock.
+4. Test the voltage detector on a known live source. Test all phases phase-to-phase and phase-to-earth at the motor terminals. Retest the detector on the known live source. The result must be zero volts.
+5. Discharge stored energy and secure rotating parts. Attempt a start from the normal control station, then return controls to OFF.
+6. Verify the work area is safe before work begins. Keep the key with the person who applied the lock.
+
+RESTORATION
+Inspect work, replace covers and guards, account for personnel and tools, and notify affected operators. The person who applied a personal lock removes it. Report any abnormal condition to the shift supervisor. Do not energize equipment with missing guards.
+
+EMERGENCY
+For electric shock, do not touch the casualty until power is isolated. Call the site emergency number 2222 and start CPR/AED only if trained and the area is safe.

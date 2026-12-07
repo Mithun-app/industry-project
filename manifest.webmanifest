@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "Forge Industrial Knowledge Assistant",
+  "short_name": "Forge",
+  "description": "Find procedures and maintenance guidance in your plant documents.",
+  "lang": "en",
+  "start_url": "./prototype.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a263a",
+  "theme_color": "#10283a",
+  "icons": [
+    {
+      "src": "./assets/play-store-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/forge-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

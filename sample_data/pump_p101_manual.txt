@@ -1,0 +1,24 @@
+P-101 CENTRIFUGAL PUMP — OPERATIONS AND MAINTENANCE MANUAL
+Plant: Chennai Utilities | Document type: Equipment manual | Revision: 4 | 2025-02-10
+
+1. Equipment overview
+Pump P-101 transfers treated process water from TK-14 to the cooling-water header. Rated flow is 42 m3/h at 28 m head. Driver: 11 kW, 415 V, 3-phase motor M-101. Mechanical seal: cartridge type, 25 mm shaft.
+
+2. Safety precautions
+WARNING — Before opening the pump, isolate and lock out the motor supply and verify zero energy with an approved tester. Close and lock suction and discharge valves, drain the casing, and verify zero pressure. Wear safety glasses, gloves, and safety footwear. Never run the pump dry. Only qualified maintenance personnel may perform seal replacement.
+
+3. Mechanical seal replacement
+3.1 Preparation
+Obtain cartridge seal kit CS-25, new casing gasket, 6 mm hex key, 13 mm and 17 mm spanners, torque wrench, soft-faced mallet, and lint-free cloth. Follow the site LOTO procedure in SOP-ELEC-004. Confirm the pump is cool, drained, and at atmospheric pressure.
+
+3.2 Removal
+Remove the coupling guard. Mark the coupling position. Loosen the motor coupling bolts and separate the coupling. Remove the casing bolts in a cross pattern and lift the casing cover using the rated lifting points. Do not pry against machined faces. Loosen the seal gland nuts evenly. Slide the cartridge seal off the shaft; protect the shaft sleeve from scratches. Remove and discard the casing gasket.
+
+3.3 Installation
+Clean and inspect the shaft sleeve. Replace it if scored or corroded. Lubricate the new gasket with clean water only. Slide CS-25 onto the shaft without touching the polished faces. Seat the gland squarely and tighten gland nuts evenly to 18 N·m. Refit casing and tighten bolts in a cross pattern to 32 N·m. Reconnect coupling and check alignment to 0.05 mm maximum offset. Refit coupling guard before testing.
+
+3.4 Return to service
+Remove tools, verify guards, and clear personnel. Restore valves slowly. Remove LOTO only under the site procedure by the person who applied it. Prime the pump and vent trapped air. Bump start to confirm rotation, then run for 10 minutes. Stop immediately if leakage exceeds 10 drops/minute, vibration exceeds 4.5 mm/s RMS, or abnormal noise occurs. Record readings in the maintenance log.
+
+4. Troubleshooting
+Low discharge pressure: check suction strainer blockage, air ingress, rotation direction, and impeller wear. Seal leakage: check dry running, shaft sleeve damage, gland alignment, and seal face contamination. Bearing temperature above 80 C: stop pump and inspect lubrication and alignment.
