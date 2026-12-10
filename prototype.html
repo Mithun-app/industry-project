@@ -1,62 +1,438 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Forge — Industrial Knowledge Assistant</title>
-<meta name="theme-color" content="#10283a"><meta name="description" content="Find procedures and maintenance guidance in your plant documents.">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="./assets/forge-icon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<style> 
-:root{color-scheme:light;--page:#0a263a;--surface:#fff;--surface-alt:#f6f8f9;--navy:#10283a;--navy-2:#183a50;--ink:#142b3a;--muted:#526675;--line:#d7e0e5;--teal:#087f78;--teal-soft:#e0f2ef;--amber:#c77613;--amber-soft:#fff3dd;--danger:#9e3f32;--shadow:0 12px 32px rgba(19,45,62,.07);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% 6%,rgba(11,111,119,.48),transparent 36%),radial-gradient(ellipse at 18% 92%,rgba(38,72,135,.55),transparent 42%),linear-gradient(135deg,#071d30 0%,#0a3048 52%,#102a52 100%);color:var(--ink)}button,input{font:inherit}button{color:inherit;cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
-.sidebar{background:var(--navy);color:#eaf2f5;padding:22px 15px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;align-items:center;gap:10px;padding:0 8px;font-size:17px;font-weight:780;letter-spacing:.5px}.brandmark{display:grid;place-items:center;background:#efa53b;color:#192b34;width:34px;height:34px;border-radius:9px;font-size:19px}.plant{margin:0 5px;padding:11px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:10px}.plant small,.label{display:block;color:#b7c9d3;font-size:10px;text-transform:uppercase;letter-spacing:1px}.plant strong{display:block;margin-top:4px;font-size:13px;color:#fff}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:8px;color:#c4d3da}.nav button.active{background:var(--navy-2);color:#fff;box-shadow:inset 3px 0 #f3ae4f}.nav .ico{display:inline-block;width:24px;color:#afc3cd}.sidebottom{margin-top:auto;border-top:1px solid rgba(255,255,255,.15);padding:15px 8px;color:#c0d0d8;font-size:12px}.online{color:#9ce0bd;margin-bottom:10px}.online:before{content:"";display:inline-block;width:7px;height:7px;border-radius:9px;background:#70d29c;margin-right:7px}
-.main{min-width:0;display:flex;flex-direction:column}.topbar{height:64px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.crumb{color:var(--muted);font-size:12px}.crumb b{color:var(--ink);font-weight:650}.user{display:flex;align-items:center;gap:10px;font-size:12px}.avatar{width:31px;height:31px;border-radius:50%;background:#dce9ed;display:grid;place-items:center;color:var(--navy);font-weight:700}.content{width:min(1220px,100%);margin:auto;padding:30px 34px 36px}.eyebrow{color:#ffcf73;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:750}.heading{display:flex;justify-content:space-between;align-items:end;margin:8px 0 23px}.heading h1{font-size:29px;line-height:1.2;margin:0 0 6px;letter-spacing:-.35px;color:#fff;font-weight:750;text-shadow:0 2px 18px rgba(0,0,0,.32)}.heading p{margin:0;color:#e1edf3;font-size:13px}.mode{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:8px 11px;font-size:11px;color:#344e5e}.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.8fr);gap:18px}.chat,.rightcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.chat{min-height:610px;display:flex;flex-direction:column;overflow:hidden}.chathead{border-bottom:1px solid var(--line);padding:15px 18px;display:flex;justify-content:space-between;align-items:center}.chathead strong{font-size:12px;color:var(--navy)}.chathead span{font-size:11px;color:var(--muted)}.thread{padding:21px 20px;display:flex;flex-direction:column;gap:18px;flex:1}.msg{display:flex;gap:10px;max-width:94%}.msg.usermsg{align-self:flex-end;flex-direction:row-reverse}.badge{width:29px;height:29px;flex:0 0 29px;border-radius:8px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal);font-size:11px;font-weight:750}.usermsg .badge{background:#e6edf2;color:#29495e}.bubble{background:var(--surface-alt);border:1px solid var(--line);padding:12px 14px;border-radius:3px 11px 11px 11px;font-size:12px;color:#263d4b;line-height:1.68}.usermsg .bubble{background:#eaf2f5;border-color:#d5e2e7;border-radius:11px 3px 11px 11px;color:#1e3748}.bubble p{margin:0 0 9px}.bubble p:last-child{margin-bottom:0}.answerlead{font-size:13px;color:var(--navy)}.safety{margin-top:11px;background:var(--amber-soft);border-left:3px solid #d48a27;border-radius:6px;padding:9px 11px;color:#63420e;font-size:11px;line-height:1.55}.safety b{color:#67400b}.citations{margin-top:11px;display:flex;gap:7px;flex-wrap:wrap}.cite{border:1px solid #b7d4d2;background:#edf7f6;color:#086a65;border-radius:6px;padding:6px 9px;font-size:10px}.cite:hover{background:#dff1ee;border-color:#75b7b1}.composeline{padding:0 18px 16px}.inputbox{background:var(--surface);border:1px solid #aebfc8;border-radius:9px;padding:9px;display:flex;gap:10px;align-items:center}.inputbox:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px rgba(8,127,120,.13)}.inputbox input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font-size:12px}.inputbox input::placeholder{color:#647985}.send{border:0;background:var(--teal);color:#fff;border-radius:6px;padding:8px 13px;font-size:11px;font-weight:700}.send:hover{background:#066c67}.hint{margin-top:7px;color:#536a77;font-size:10px;text-align:center}.rightcol{display:flex;flex-direction:column;gap:14px}.rightcard{padding:16px}.cardhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.cardhead strong{font-size:12px;color:var(--navy)}.cardhead button{border:0;background:none;color:#086e69;font-size:10px}.doc{display:flex;gap:10px;padding:10px 0;border-top:1px solid #e5ebee;cursor:pointer}.doc:first-of-type{border-top:0}.fileicon{width:31px;height:34px;border-radius:5px;background:#fcebe7;color:#9e4435;display:grid;place-items:center;font-size:9px;font-weight:800}.fileicon.csv{background:#e6f4ed;color:#247148}.docinfo{min-width:0;flex:1}.docinfo b{display:block;font-size:11px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#263d4b}.docinfo span{display:block;color:#506776;font-size:10px;margin-top:3px}.status{color:#228657;font-size:10px}.filterrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.filter{border:1px solid var(--line);background:#f7f9fa;border-radius:5px;padding:5px 8px;font-size:10px;color:#405968}.filter.active{border-color:#7ab6ae;color:#075f5a;background:#e7f4f2}.signal{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid #e5ebee;font-size:11px}.signal span{color:#506776}.signal b{font-weight:650;color:#263d4b}.callout{font-size:11px;color:#405968;line-height:1.6}.callout strong{color:#213c4d}.toast{position:fixed;bottom:24px;right:24px;background:var(--navy);border:1px solid #476575;color:#f2f7f9;padding:11px 14px;border-radius:8px;font-size:12px;box-shadow:0 12px 35px #10283a40;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}button:focus-visible,[tabindex]:focus-visible{outline:3px solid #efa53b;outline-offset:2px}.mobile-nav{display:none}.photo-flow{display:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:14px;margin:-5px 0 16px}.photo-flow.open{display:block}.photo-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}.photo-head strong{font-size:12px;color:var(--navy)}.photo-head button{background:transparent;border:0;color:var(--muted);font-size:12px}.photo-controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.photo-action{border:1px solid #9eb5bf;background:#f4f8f9;color:#1c4658;border-radius:7px;padding:8px 11px;font-size:11px;font-weight:650}.photo-analyze{border:0;background:var(--teal);color:#fff;border-radius:7px;padding:9px 13px;font-size:11px;font-weight:700}.photo-preview{display:none;max-width:150px;max-height:120px;object-fit:cover;border-radius:7px;border:1px solid var(--line)}.photo-note,.photo-result{font-size:11px;color:var(--muted);margin-top:9px}#photo-context{display:block;width:min(520px,100%);margin-top:5px;border:1px solid #aebfc8;border-radius:7px;padding:9px 10px;font-size:12px;color:var(--ink)}#photo-context::placeholder{color:#647985}.photo-result{padding:9px 10px;background:#f3f7f8;border-radius:7px}.photo-result.error{color:#713d16;background:#fff3dd}.evidence-excerpt{margin-top:8px;border-top:1px solid #e5ebee;padding-top:7px}.evidence-excerpt summary{color:#086e69;font-size:10px;cursor:pointer}.evidence-excerpt p{margin:6px 0 0;font-size:11px;color:#405968}.photo-flow input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0,0,0,0)}
-.corner-launcher{position:fixed;right:22px;bottom:22px;z-index:20;width:56px;height:56px;border:0;border-radius:50%;background:var(--teal);color:#fff;box-shadow:0 8px 26px rgba(5,29,43,.32);font-weight:800;font-size:15px;letter-spacing:.3px}.corner-launcher:hover{background:#066c67;transform:translateY(-1px)}.corner-panel{position:fixed;right:22px;bottom:90px;z-index:19;width:min(360px,calc(100vw - 28px));height:min(460px,calc(100dvh - 125px));background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 54px rgba(3,22,37,.34);display:flex;flex-direction:column;overflow:hidden}.corner-panel[hidden]{display:none}.corner-head{background:var(--navy);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between}.corner-title{display:flex;align-items:center;gap:9px}.corner-title b{display:block;font-size:12px}.corner-title small{display:block;color:#d2e4ea;font-size:10px}.corner-botmark{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:var(--teal);font-weight:800}.corner-close{border:0;background:transparent;color:#fff;font-size:19px;padding:2px 6px}.corner-messages{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:9px;background:#f7f9fa}.corner-message{max-width:95%;font-size:11px;line-height:1.55;border-radius:9px;padding:9px 10px;background:#fff;border:1px solid #dce5e9;color:#2a4351}.corner-message.user{align-self:flex-end;background:#e6f1f4}.corner-message p{margin:0 0 7px}.corner-message p:last-child{margin:0}.corner-compose{display:flex;gap:7px;padding:10px;border-top:1px solid var(--line);background:#fff}.corner-compose input{min-width:0;flex:1;border:1px solid #aebfc8;border-radius:7px;padding:9px;font-size:12px}.corner-compose button{border:0;border-radius:7px;background:var(--teal);color:#fff;font-weight:700;padding:0 12px;font-size:11px}.corner-cite{display:block;margin-top:6px;color:#086e69;font-size:10px}.corner-panel button:focus-visible,.corner-launcher:focus-visible{outline:3px solid #efa53b;outline-offset:2px}
-@media(max-width:600px){.corner-launcher{right:14px;bottom:calc(74px + env(safe-area-inset-bottom));width:52px;height:52px}.corner-panel{right:10px;bottom:calc(136px + env(safe-area-inset-bottom));width:calc(100vw - 20px);height:min(430px,calc(100dvh - 168px));border-radius:12px}}
-
-@media(max-width:900px){.app{grid-template-columns:68px minmax(0,1fr)}.sidebar{padding:18px 8px;align-items:center;gap:21px}.brand{padding:0}.brandname,.plant,.nav .navtext,.sidebottom{display:none}.nav button{font-size:0;width:44px;text-align:center;padding:12px 0}.nav .ico{font-size:16px;width:auto}.content{padding:24px 18px}.grid{grid-template-columns:1fr}.rightcol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.chat{min-height:550px}}
-@media(max-width:600px){.app{display:block;padding-bottom:62px}.sidebar{display:none}.topbar{height:56px;padding:0 16px}.content{padding:21px 13px}.heading{align-items:flex-start;gap:12px;flex-direction:column;margin-bottom:18px}.heading h1{font-size:24px}.grid{gap:12px}.rightcol{display:flex}.chat{min-height:calc(100dvh - 240px);border-radius:10px}.chathead{padding:12px}.chathead span{font-size:10px}.thread{padding:14px 11px;gap:13px}.msg{max-width:100%}.bubble{font-size:12px;padding:10px 11px}.composeline{padding:0 10px 12px}.inputbox{gap:7px}.send{padding:8px 10px}.mobile-nav{position:fixed;z-index:5;bottom:0;left:0;right:0;height:62px;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:5px 4px env(safe-area-inset-bottom)}.mobile-nav button{border:0;background:transparent;color:#455d6a;font-size:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:55px}.mobile-nav .ico{font-size:17px;line-height:1.2}.mobile-nav button.active{color:var(--teal);font-weight:700}.toast{left:12px;right:12px;bottom:72px;text-align:center}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Forge — Industrial Knowledge Assistant</title>
+  <meta name="theme-color" content="#10283a">
+  <meta name="description" content="Safety-aware industrial knowledge assistant with grounded Q&A, voice call assistant, photo diagnosis, work orders, and automated email alerts.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./assets/forge-icon.svg">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="./assets/app.css">
 </head>
 <body>
 <div class="app">
-<aside class="sidebar">
-<div class="brand"><div class="brandmark">F</div><span class="brandname">FORGE<span style="color:var(--accent)"> / </span>AI</span></div>
-<div class="plant"><small>Active plant</small><strong>Chennai Utilities ▾</strong></div>
-<nav class="nav"><button class="active"><span class="ico">◈</span><span class="navtext">Assistant</span></button><button onclick="toast('Document library is not connected in this demo.')"><span class="ico">▤</span><span class="navtext">Documents</span></button><button type="button" aria-label="Add or capture a machine photo" onclick="openPhotoPicker()"><span class="ico">📷</span><span class="navtext">Photo diagnosis</span></button><button onclick="toast('Diagnosis is not connected in this demo.')"><span class="ico">⌁</span><span class="navtext">Fault diagnosis</span></button><button onclick="toast('Work orders are not connected in this demo.')"><span class="ico">▣</span><span class="navtext">Work orders</span></button><button onclick="toast('The dashboard is not connected in this demo.')"><span class="ico">▦</span><span class="navtext">Dashboard</span></button></nav>
-<div class="sidebottom"><div class="online">Knowledge base ready</div>Demo workspace<br>Engineer access</div>
-</aside>
-<main class="main"><header class="topbar"><div class="crumb">Workspace&nbsp; / &nbsp;<b>Assistant</b></div><div class="user"><span>Engineer</span><span class="avatar">MP</span></div></header>
-<div class="content"><div class="eyebrow">Industrial knowledge assistant</div><div class="heading"><div><h1>Ask your plant anything.</h1><p>Answers grounded in your manuals, procedures, and maintenance history.</p></div><button class="mode" onclick="toast('Grounded answer mode is active')">✦ &nbsp;Grounded answers&nbsp; ▾</button></div>
-<section class="photo-flow" id="photo-flow" aria-labelledby="photo-title"><div class="photo-head"><strong id="photo-title">Photo diagnosis</strong><button type="button" aria-label="Close photo diagnosis" onclick="closePhotoFlow()">Close ×</button></div><div class="photo-controls"><button class="photo-action" type="button" onclick="document.getElementById('camera-input').click()">📷 Take photo</button><button class="photo-action" type="button" onclick="document.getElementById('gallery-input').click()">▧ Choose photo</button><img class="photo-preview" id="photo-preview" alt="Preview of selected machine photo"><button class="photo-analyze" id="photo-analyze" type="button" onclick="analyzePhoto()" disabled>Analyze photo</button></div><label class="photo-note" for="photo-context">Describe the issue (optional)</label><input id="photo-context" type="text" maxlength="500" placeholder="For example: unusual vibration near the bearing"><div class="photo-note">Use a clear image of the affected part or nameplate. Photos are not analyzed until you choose Analyze.</div><div class="photo-result" id="photo-result" aria-live="polite">AI image diagnosis requires a configured analysis service.</div><input id="camera-input" type="file" accept="image/*" capture="environment" aria-label="Take a machine photo"><input id="gallery-input" type="file" accept="image/*" aria-label="Choose a machine photo"></section><div class="grid"><section class="chat"><div class="chathead"><strong>Sample grounded answer</strong><span>⌑ &nbsp; P-101 · Chennai Utilities</span></div><div class="thread" id="thread"><div class="msg usermsg"><div class="badge">MP</div><div class="bubble">How do I replace the mechanical seal on Pump P-101?</div></div><div class="msg"><div class="badge">F</div><div class="bubble"><p class="answerlead">Follow the approved isolation procedure before opening the pump. Seal replacement should be done by qualified maintenance personnel.</p><p><b>1. Isolate and prepare.</b> Lock out the motor supply and verify zero energy. Close and lock suction and discharge valves, drain the casing, and confirm zero pressure. Gather the CS-25 cartridge kit, new casing gasket, 6 mm hex key, 13 mm and 17 mm spanners, torque wrench, soft-faced mallet, and lint-free cloth.</p><p><b>2. Remove the old seal.</b> Remove the coupling guard and separate the coupling. Remove casing bolts in a cross pattern, lift the casing cover, loosen the gland nuts evenly, and slide the cartridge seal off without scratching the shaft sleeve.</p><p><b>3. Install and check.</b> Clean the sleeve; replace it if scored. Fit the new cartridge without touching its polished faces. Tighten gland nuts to <b>18 N·m</b> and casing bolts to <b>32 N·m</b>. Check coupling alignment is within <b>0.05 mm</b>, then refit the guard before testing.</p><p><b>4. Return to service.</b> Restore valves slowly and remove LOTO under the site procedure. Prime and vent the pump. Run for 10 minutes; stop if leakage exceeds 10 drops/minute or vibration exceeds 4.5 mm/s RMS.</p><div class="safety"><b>⚠ Safety:</b> Verify zero energy and zero pressure before work. Only the person who applied a personal lock may remove it. Wear required PPE and keep the coupling guard in place during operation.</div><div class="citations"><button class="cite" onclick="showSource('pump_p101_manual.txt · Mechanical seal replacement')">↗ pump_p101_manual.txt · seal replacement</button><button class="cite" onclick="showSource('motor_safety_sop.txt · Electrical isolation')">↗ motor_safety_sop.txt · LOTO</button></div></div></div></div><div class="composeline"><div class="inputbox"><span style="color:var(--muted)">⌕</span><input id="question" aria-label="Ask about a machine, procedure, or fault" placeholder="Ask about a machine, procedure, or fault…" onkeydown="if(event.key==='Enter')ask()"><button class="send" onclick="ask()">Ask&nbsp; ↑</button></div><div class="hint">Answers use indexed plant documents and show their sources.</div></div></section>
-<aside class="rightcol"><section class="rightcard"><div class="cardhead"><strong>Sources in this answer</strong><button onclick="toast('Showing all 4 indexed documents')">View all</button></div><div class="doc" onclick="showSource('pump_p101_manual.txt · Mechanical seal replacement')"><div class="fileicon">TXT</div><div class="docinfo"><b>pump_p101_manual.txt</b><span>Section · 3. Mechanical seal replacement</span></div><span class="status">●</span></div><div class="doc" onclick="showSource('motor_safety_sop.txt · Electrical isolation')"><div class="fileicon">TXT</div><div class="docinfo"><b>motor_safety_sop.txt</b><span>Section · Electrical isolation</span></div><span class="status">●</span></div><div style="border-top:1px solid #222f3a;padding-top:12px;margin-top:2px"><span class="label">Active filters</span><div class="filterrow"><button class="filter active" onclick="toggle(this)">P-101 ×</button><button class="filter" onclick="toggle(this)">Manuals</button><button class="filter" onclick="toggle(this)">SOPs</button></div></div></section>
-<section class="rightcard"><div class="cardhead"><strong>Knowledge base</strong><button onclick="toast('Ingestion status: all sample files indexed')">Manage</button></div><div class="signal"><span>Indexed documents</span><b>4</b></div><div class="signal"><span>Data set</span><b>Sample documents</b></div><div class="signal"><span>Plant coverage</span><b>Chennai Utilities</b></div></section>
-<section class="rightcard"><div class="cardhead"><strong>Evidence status</strong><span style="color:var(--green);font-size:11px">● Source-backed</span></div><div class="callout">This demonstration answer references the sample manual and electrical isolation SOP. Confirm procedures against your approved site documents.</div></section>
-</aside></div></div></main></div><nav class="mobile-nav" aria-label="Primary navigation"><button class="active" aria-current="page"><span class="ico">◈</span>Ask</button><button onclick="toast('Document library is not connected in this demo.')"><span class="ico">▤</span>Docs</button><button type="button" aria-label="Add or capture a machine photo" onclick="openPhotoPicker()"><span class="ico">📷</span>Camera</button><button onclick="toast('Diagnosis is not connected in this demo.')"><span class="ico">⌁</span>Diagnose</button><button onclick="toast('Work orders are not connected in this demo.')"><span class="ico">▣</span>Orders</button></nav><section class="corner-panel" id="corner-panel" aria-label="Quick assistant" hidden><header class="corner-head"><div class="corner-title"><span class="corner-botmark">F</span><span><b>Plant assistant</b><small>Answers from indexed documents</small></span></div><button class="corner-close" id="corner-close" type="button" aria-label="Close assistant">×</button></header><div class="corner-messages" id="corner-messages" aria-live="polite"><div class="corner-message">Hi. Ask me about Pump P-101, motor isolation, chemical handling, or a logged fault. I’ll cite the documents I find.</div></div><form class="corner-compose" id="corner-form"><input id="corner-question" aria-label="Message the plant assistant" placeholder="Ask a quick question…" maxlength="1000" required><button type="submit">Send</button></form></section><button class="corner-launcher" id="corner-launcher" type="button" aria-label="Open plant assistant" aria-controls="corner-panel" aria-expanded="false">AI</button><div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>
-function toast(text){let t=document.getElementById('toast');t.textContent=text;t.classList.add('show');clearTimeout(window._toast);window._toast=setTimeout(()=>t.classList.remove('show'),2400)}
-function showSource(name){toast('Source reference · '+name)}
-function toggle(el){el.classList.toggle('active');toast('Document filter updated')}
-async function ask(){const input=document.getElementById('question'),question=input.value.trim();if(question.length<2)return;const thread=document.getElementById('thread'),button=document.querySelector('.composeline .send');button.disabled=true;button.textContent='…';
-const user=document.createElement('div');user.className='msg usermsg';const userBadge=document.createElement('div');userBadge.className='badge';userBadge.textContent='MP';const userBubble=document.createElement('div');userBubble.className='bubble';userBubble.textContent=question;user.append(userBadge,userBubble);thread.append(user);
-const reply=document.createElement('div');reply.className='msg';const assistantBadge=document.createElement('div');assistantBadge.className='badge';assistantBadge.textContent='F';const bubble=document.createElement('div');bubble.className='bubble';bubble.setAttribute('aria-live','polite');bubble.textContent='Searching indexed plant documents…';reply.append(assistantBadge,bubble);thread.append(reply);input.value='';thread.scrollTop=thread.scrollHeight;
-try{const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question})});if(!response.ok)throw new Error('Assistant service unavailable');const result=await response.json();bubble.replaceChildren();const answer=document.createElement('p');answer.className='answerlead';answer.textContent=result.answer||"I don't have enough information to answer that.";bubble.append(answer);
-(result.safety_warnings||[]).forEach(source=>{const warning=document.createElement('div');warning.className='safety';const label=document.createElement('b');label.textContent='Safety source · '+source.source+(source.section?' · '+source.section:'')+': ';warning.append(label,document.createTextNode(source.snippet||'Review the cited safety procedure before work.'));bubble.append(warning)});
-if(result.citations&&result.citations.length){const cites=document.createElement('div');cites.className='citations';result.citations.forEach(source=>{const cite=document.createElement('button');cite.type='button';cite.className='cite';cite.textContent='↗ '+source.source+(source.page?' · p. '+source.page:'')+(source.sheet?' · '+source.sheet:'')+(source.section?' · '+source.section:'');cite.addEventListener('click',()=>showSource(source.source+(source.section?' · '+source.section:'')));cites.append(cite)});bubble.append(cites);result.citations.forEach(source=>{if(!source.snippet)return;const details=document.createElement('details');details.className='evidence-excerpt';const summary=document.createElement('summary');summary.textContent='View excerpt · '+source.source+(source.section?' · '+source.section:'');const excerpt=document.createElement('p');excerpt.textContent=source.snippet;details.append(summary,excerpt);bubble.append(details)})}
-if(!result.has_evidence){const suggestion=document.createElement('p');suggestion.textContent='Upload the relevant equipment manual, SOP, SDS, or maintenance log to add evidence.';bubble.append(suggestion)}
-}catch(error){bubble.textContent='The assistant service is unavailable. Start the backend with `make dev` and try again.'}finally{button.disabled=false;button.textContent='Ask ↑';thread.scrollTop=thread.scrollHeight}}
+  <aside class="sidebar">
+    <div class="brand"><div class="brandmark">F</div><span class="brandname">FORGE <span style="color:var(--accent)">/</span> AI</span></div>
+    <div class="plant">
+      <small>Active plant</small>
+      <select id="plant-select" aria-label="Select active plant">
+        <option value="Chennai Utilities">Chennai Utilities</option>
+        <option value="Bengaluru Plant 2">Bengaluru Plant 2</option>
+        <option value="Pune Process Hub">Pune Process Hub</option>
+        <option value="all">All Plants</option>
+      </select>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <button type="button" class="active" data-view="assistant"><span class="ico">◈</span><span class="navtext">Assistant</span></button>
+      <button type="button" data-view="call"><span class="ico">📞</span><span class="navtext">Call assistant</span><span class="nav-pill" id="nav-call-pill">Ready</span></button>
+      <button type="button" data-view="documents"><span class="ico">▤</span><span class="navtext">Documents &amp; Data</span></button>
+      <button type="button" data-view="photo"><span class="ico">📷</span><span class="navtext">Photo diagnosis</span></button>
+      <button type="button" data-view="faults"><span class="ico">⌁</span><span class="navtext">Fault diagnosis</span></button>
+      <button type="button" data-view="workorders"><span class="ico">▣</span><span class="navtext">Work orders &amp; LOTO</span></button>
+      <button type="button" data-view="dashboard"><span class="ico">▦</span><span class="navtext">Dashboard &amp; Mail</span></button>
+    </nav>
+    <div class="sidebottom">
+      <div class="online" id="kb-status-text">Knowledge base ready</div>
+      <div class="mail-target">Alerts &amp; data mail:<br><strong id="sidebar-email">mithunkkk@gmail.com</strong></div>
+    </div>
+  </aside>
 
-let selectedPhoto=null,photoUrl=null;const photoFlow=document.getElementById('photo-flow'),cameraInput=document.getElementById('camera-input'),galleryInput=document.getElementById('gallery-input'),photoPreview=document.getElementById('photo-preview'),photoAnalyze=document.getElementById('photo-analyze'),photoResult=document.getElementById('photo-result');
-function openPhotoPicker(){photoFlow.classList.add('open');photoFlow.scrollIntoView({behavior:'smooth',block:'center'});cameraInput.click()}
-function closePhotoFlow(){photoFlow.classList.remove('open')}
-function selectPhoto(file){if(!file)return;if(!file.type.startsWith('image/')){photoResult.textContent='Choose an image file.';photoResult.className='photo-result error';return}if(file.size>10*1024*1024){photoResult.textContent='Image is larger than 10 MB. Choose a smaller photo.';photoResult.className='photo-result error';return}selectedPhoto=file;if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(file);photoPreview.src=photoUrl;photoPreview.style.display='block';photoAnalyze.disabled=false;photoResult.textContent='Photo ready. Choose Analyze photo to request an AI assessment.';photoResult.className='photo-result'}
-cameraInput.addEventListener('change',()=>{selectPhoto(cameraInput.files[0]);cameraInput.value=''});galleryInput.addEventListener('change',()=>{selectPhoto(galleryInput.files[0]);galleryInput.value=''});
-async function analyzePhoto(){if(!selectedPhoto)return;photoAnalyze.disabled=true;photoResult.textContent='Sending photo to the configured diagnosis service…';photoResult.className='photo-result';try{const form=new FormData();form.append('image',selectedPhoto);form.append('question',document.getElementById('photo-context').value.trim());const response=await fetch('/api/diagnose-image',{method:'POST',body:form});if(!response.ok)throw new Error('The image diagnosis service is unavailable.');const result=await response.json();photoResult.replaceChildren();[['Possible issue',result.likely_issue],['Image evidence',result.observations],['Safe next checks',result.safe_next_steps],['Safety warning',result.safety_warning]].filter(([,value])=>value).forEach(([label,value])=>{const row=document.createElement('p');const title=document.createElement('strong');title.textContent=label+': ';row.append(title,document.createTextNode(String(value)));photoResult.append(row)});if(!photoResult.childNodes.length)photoResult.textContent=result.summary||result.message||'The service returned no diagnosis summary.';photoResult.className='photo-result'}catch(error){photoResult.textContent='Photo attached, but no AI diagnosis was generated because the image analysis service is not connected.';photoResult.className='photo-result error'}finally{photoAnalyze.disabled=false}}
-const cornerPanel=document.getElementById('corner-panel'),cornerLauncher=document.getElementById('corner-launcher'),cornerInput=document.getElementById('corner-question'),cornerMessages=document.getElementById('corner-messages');
-function setCornerOpen(open){cornerPanel.hidden=!open;cornerLauncher.setAttribute('aria-expanded',String(open));if(open)cornerInput.focus();else cornerLauncher.focus()}
-cornerLauncher.addEventListener('click',()=>setCornerOpen(cornerPanel.hidden));document.getElementById('corner-close').addEventListener('click',()=>setCornerOpen(false));document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!cornerPanel.hidden)setCornerOpen(false)});
-function addCornerMessage(text,kind='assistant'){const item=document.createElement('div');item.className='corner-message'+(kind==='user'?' user':'');item.textContent=text;cornerMessages.append(item);cornerMessages.scrollTop=cornerMessages.scrollHeight;return item}
-document.getElementById('corner-form').addEventListener('submit',async event=>{event.preventDefault();const question=cornerInput.value.trim();if(!question)return;addCornerMessage(question,'user');cornerInput.value='';const pending=addCornerMessage('Searching the indexed documents…');try{const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question})});if(!response.ok)throw new Error('unavailable');const result=await response.json();pending.textContent=result.answer||"I don't have enough information to answer that.";for(const source of result.safety_warnings||[]){const warning=document.createElement('p');warning.textContent='Safety source · '+source.source+(source.section?' · '+source.section:'')+': '+(source.snippet||'');pending.append(warning)}for(const source of result.citations||[]){const cite=document.createElement('span');cite.className='corner-cite';cite.textContent='↗ '+source.source+(source.section?' · '+source.section:'');pending.append(cite)}if(!result.has_evidence)pending.append(document.createTextNode(' Upload the relevant manual, SOP, SDS, or log to add evidence.'))}catch(error){pending.textContent='Assistant service unavailable. Start the app with `make dev` and try again.'}cornerMessages.scrollTop=cornerMessages.scrollHeight});
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}))}
-</script>
-</body></html>
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb">Workspace / <b id="crumb-label">Assistant</b></div>
+      <div class="topbar-right">
+        <span class="status-chip" id="smtp-status-chip">Mail: checking…</span>
+        <span class="status-chip" id="ai-status-chip">Mode: retrieval</span>
+        <label style="font-size:11px;color:var(--muted)" for="role-select">Role</label>
+        <select id="role-select" class="role-select" aria-label="Select user role">
+          <option value="operator">Operator</option>
+          <option value="lead">Maintenance Lead</option>
+          <option value="admin">Admin</option>
+        </select>
+        <input id="operator-name" class="operator-input" type="text" value="Engineer" maxlength="80" aria-label="Operator name" placeholder="Your name">
+        <span class="avatar" id="operator-avatar">EN</span>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="eyebrow">Industrial knowledge &amp; operations suite</div>
+      <div class="heading">
+        <div>
+          <h1 id="page-title">Ask your plant anything.</h1>
+          <p id="page-subtitle">Grounded procedures, voice call support, photo/data email dispatch, and work orders.</p>
+        </div>
+        <div class="heading-actions">
+          <button type="button" class="mode call-cta" onclick="switchView('call')">📞 &nbsp;Voice Call Assistant</button>
+          <button type="button" class="mode" onclick="switchView('photo')">📷 &nbsp;Mail Photo Request</button>
+        </div>
+      </div>
+
+      <!-- 1. ASSISTANT VIEW -->
+      <section class="view-panel active" id="view-assistant">
+        <div class="grid">
+          <section class="chat">
+            <div class="chathead">
+              <strong>Grounded assistant</strong>
+              <span id="chat-scope-label">Chennai Utilities · All document types</span>
+            </div>
+            <div class="thread" id="thread">
+              <div class="msg usermsg"><div class="badge">EN</div><div class="bubble">How do I replace the mechanical seal on Pump P-101?</div></div>
+              <div class="msg">
+                <div class="badge">F</div>
+                <div class="bubble">
+                  <p class="answerlead">Follow the approved isolation procedure before opening the pump. Seal replacement should be done by qualified maintenance personnel.</p>
+                  <p><b>1. Isolate and prepare.</b> Lock out the motor supply and verify zero energy. Close and lock suction and discharge valves, drain the casing, and confirm zero pressure.</p>
+                  <p><b>2. Remove &amp; install.</b> Slide the cartridge seal off without scratching the shaft sleeve. Fit CS-25 without touching polished faces; torque gland nuts to <b>18 N·m</b> and casing bolts to <b>32 N·m</b>; align coupling within <b>0.05 mm</b>.</p>
+                  <p><b>3. Return to service.</b> Refit guard, prime and vent, run 10 minutes; stop if leakage exceeds 10 drops/min or vibration exceeds 4.5 mm/s RMS.</p>
+                  <div class="safety"><b>⚠ Safety:</b> Verify zero energy and zero pressure before work. Only the person who applied a personal lock may remove it.</div>
+                  <div class="citations">
+                    <button type="button" class="cite" onclick="toast('Source · pump_p101_manual.txt · Mechanical seal replacement')">↗ pump_p101_manual.txt · seal replacement</button>
+                    <button type="button" class="cite" onclick="toast('Source · motor_safety_sop.txt · Electrical isolation')">↗ motor_safety_sop.txt · LOTO</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="composeline">
+              <div class="inputbox">
+                <span style="color:var(--muted)">⌕</span>
+                <input id="question" aria-label="Ask about a machine, procedure, or fault" placeholder="Ask about Pump P-101, motor LOTO, chemical spill, or logged faults…">
+                <button type="button" class="send" id="ask-btn">Ask ↑</button>
+              </div>
+              <div class="hint">Answers use indexed plant documents, preserve safety warnings, and cite sources.</div>
+            </div>
+          </section>
+
+          <aside class="rightcol">
+            <section class="rightcard">
+              <div class="cardhead"><strong>Sources in this answer</strong><button type="button" onclick="switchView('documents')">View all</button></div>
+              <div id="answer-sources-list">
+                <div class="doc" onclick="toast('pump_p101_manual.txt · Mechanical seal replacement')"><div class="fileicon">TXT</div><div class="docinfo"><b>pump_p101_manual.txt</b><span>Section · 3. Mechanical seal replacement</span></div><span class="status">●</span></div>
+                <div class="doc" onclick="toast('motor_safety_sop.txt · Electrical isolation')"><div class="fileicon">TXT</div><div class="docinfo"><b>motor_safety_sop.txt</b><span>Section · Electrical isolation</span></div><span class="status">●</span></div>
+              </div>
+              <div style="border-top:1px solid #e5ebee;padding-top:12px;margin-top:6px">
+                <span class="label">Retrieval filters</span>
+                <div class="filterrow" id="filter-row">
+                  <button type="button" class="filter" data-filter-machine="P-101">P-101</button>
+                  <button type="button" class="filter" data-filter-type="manual">Manuals</button>
+                  <button type="button" class="filter" data-filter-type="sop">SOPs</button>
+                  <button type="button" class="filter" data-filter-type="sds">SDS</button>
+                  <button type="button" class="filter" data-filter-type="log">Logs</button>
+                </div>
+              </div>
+            </section>
+            <section class="rightcard">
+              <div class="cardhead"><strong>Knowledge base</strong><button type="button" onclick="switchView('documents')">Upload data</button></div>
+              <div class="signal"><span>Indexed documents</span><b id="kb-doc-count">4</b></div>
+              <div class="signal"><span>Indexed chunks</span><b id="kb-chunk-count">—</b></div>
+              <div class="signal"><span>Active plant</span><b id="kb-plant-label">Chennai Utilities</b></div>
+            </section>
+            <section class="rightcard">
+              <div class="cardhead"><strong>Evidence &amp; escalation</strong><span id="evidence-badge" style="color:var(--green);font-size:11px">● Source-backed</span></div>
+              <div class="callout" id="evidence-callout">Every reply can be emailed to <strong class="recipient-inline">mithunkkk@gmail.com</strong> or converted into a Work Order.</div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 2. CALL ASSISTANT VIEW -->
+      <section class="view-panel" id="view-call">
+        <div class="two-col">
+          <section class="card">
+            <h2>In-Browser Live Voice Call Assistant</h2>
+            <p class="card-sub">Hands-free voice Q&amp;A with safety warnings read first and automatic call transcript email on hang-up.</p>
+            <div class="call-status-bar">
+              <div class="call-pulse"><span class="pulse-dot" id="call-dot"></span><span id="call-status-label">Idle — ready to start call</span></div>
+              <div><strong id="call-timer">00:00</strong></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+              <button type="button" class="btn-primary" id="call-start-btn">📞 Start Voice Call</button>
+              <button type="button" class="btn-danger" id="call-end-btn" disabled>End &amp; Mail Summary</button>
+              <button type="button" class="btn-secondary" id="call-mic-btn" disabled>🎙 Listen (Mic)</button>
+              <label class="checkbox-row" style="margin:0 0 0 auto"><input type="checkbox" id="call-autospeak" checked> Speak replies aloud</label>
+            </div>
+            <div class="call-transcript" id="call-transcript">
+              <div class="turn assistant"><small>Forge Voice</small>Press <b>Start Voice Call</b> to begin a live hands-free session. Use your microphone or type/tap a prompt below. Say <i>"escalate"</i> anytime to alert <span class="recipient-inline">mithunkkk@gmail.com</span>.</div>
+            </div>
+            <div class="quick-prompts">
+              <button type="button" class="mini-btn call-quick" data-utterance="How do I isolate a high voltage motor?">High voltage motor LOTO</button>
+              <button type="button" class="mini-btn call-quick" data-utterance="What are the first aid steps for a chemical splash?">Chemical splash first aid</button>
+              <button type="button" class="mini-btn call-quick" data-utterance="Escalate to supervisor for Pump P-101 vibration">Escalate to supervisor</button>
+            </div>
+            <div class="inputbox">
+              <input id="call-text-input" placeholder="Speak via mic or send a voice-turn prompt…" disabled>
+              <button type="button" class="send" id="call-send-btn" disabled>Send Turn</button>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Phone Hotline &amp; Twilio Telephony</h2>
+            <p class="card-sub">Connect a Twilio phone number to these endpoints for real operator phone calls.</p>
+            <div class="signal"><span>Twilio status</span><b id="twilio-status-val">Checking…</b></div>
+            <div class="signal"><span>Incoming voice webhook</span><code id="twilio-voice-url">/api/call/twilio/voice</code></div>
+            <div class="signal"><span>Speech gather webhook</span><code id="twilio-gather-url">/api/call/twilio/gather</code></div>
+            <div class="signal"><span>Call status callback</span><code>/api/call/twilio/status</code></div>
+
+            <div style="margin-top:14px;border-top:1px solid #e5ebee;padding-top:12px">
+              <h2 style="font-size:13px">Place Outbound Support Call (Lead / Admin)</h2>
+              <div class="form-grid" style="margin-top:8px">
+                <div class="field full">
+                  <label for="outbound-phone">Operator / Engineer Phone Number (E.164)</label>
+                  <input id="outbound-phone" type="tel" placeholder="+919876543210">
+                </div>
+              </div>
+              <button type="button" class="btn-secondary" id="outbound-call-btn">Call via Twilio</button>
+              <div id="outbound-call-result"></div>
+            </div>
+
+            <div style="margin-top:16px;border-top:1px solid #e5ebee;padding-top:12px">
+              <div class="cardhead"><strong>Recent Call Sessions</strong><button type="button" onclick="loadCallSessions()">Refresh</button></div>
+              <div id="call-history-list" class="callout">No calls recorded yet.</div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 3. DOCUMENTS & DATA VIEW -->
+      <section class="view-panel" id="view-documents">
+        <div class="two-col">
+          <section class="card">
+            <h2>Upload Industrial Data &amp; Documents</h2>
+            <p class="card-sub">Supported: PDF, DOCX, XLSX, CSV, TXT, MD, PNG, JPG, TIFF. Automatically indexed and mailed to <strong class="recipient-inline">mithunkkk@gmail.com</strong>.</p>
+            <form id="upload-form">
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="upload-file">Choose document or data file</label>
+                  <input id="upload-file" type="file" accept=".pdf,.docx,.xlsx,.csv,.txt,.md,.png,.jpg,.jpeg,.tif,.tiff" required>
+                </div>
+                <div class="field">
+                  <label for="upload-machine">Machine / Asset tag</label>
+                  <input id="upload-machine" type="text" placeholder="e.g. P-101, M-101">
+                </div>
+                <div class="field">
+                  <label for="upload-doctype">Document type</label>
+                  <select id="upload-doctype">
+                    <option value="">Auto-detect</option>
+                    <option value="manual">Manual</option>
+                    <option value="sop">Safety SOP</option>
+                    <option value="sds">SDS</option>
+                    <option value="log">Maintenance Log</option>
+                  </select>
+                </div>
+              </div>
+              <label class="checkbox-row"><input type="checkbox" id="upload-mail-check" checked> Mail uploaded data file &amp; indexing summary to <span class="recipient-inline">mithunkkk@gmail.com</span></label>
+              <button type="submit" class="btn-primary" id="upload-submit-btn">Upload, Index &amp; Mail</button>
+            </form>
+            <div id="upload-result"></div>
+          </section>
+
+          <section class="card">
+            <h2>Send Data / Procedure Request by Email</h2>
+            <p class="card-sub">Need a missing manual, calibration record, or shift report? Mail the request directly to <strong class="recipient-inline">mithunkkk@gmail.com</strong>.</p>
+            <form id="data-email-form">
+              <div class="field">
+                <label for="req-subject">Request subject</label>
+                <input id="req-subject" type="text" placeholder="e.g. Request updated SOP for Compressor C-204" required>
+              </div>
+              <div class="field">
+                <label for="req-asset">Asset / Area</label>
+                <input id="req-asset" type="text" placeholder="e.g. C-204 / Utility Bay">
+              </div>
+              <div class="field">
+                <label for="req-details">Data request details</label>
+                <textarea id="req-details" rows="4" placeholder="Describe the document, sensor data, or maintenance report needed…" required></textarea>
+              </div>
+              <button type="submit" class="btn-primary">Send Request to Email</button>
+            </form>
+            <div id="data-email-result"></div>
+          </section>
+        </div>
+
+        <section class="card">
+          <div class="cardhead"><strong>Indexed Document Library</strong><button type="button" onclick="loadDocuments()">Refresh</button></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Source File</th><th>Plant</th><th>Machine</th><th>Type</th><th>Chunks</th><th>Origin</th><th>Actions</th></tr></thead>
+              <tbody id="docs-table-body"><tr><td colspan="7">Loading documents…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- 4. PHOTO DIAGNOSIS VIEW -->
+      <section class="view-panel" id="view-photo">
+        <section class="card">
+          <h2>Machine Photo Diagnosis &amp; Email Dispatch</h2>
+          <p class="card-sub">Capture or upload an equipment photo. Analysis runs via configured Vision AI and automatically emails the photo &amp; notes to <strong class="recipient-inline">mithunkkk@gmail.com</strong>.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="photo-asset">Asset / Machine ID</label>
+              <input id="photo-asset" type="text" placeholder="e.g. Pump P-101">
+            </div>
+            <div class="field">
+              <label for="photo-context">Observed issue or symptom</label>
+              <input id="photo-context" type="text" maxlength="500" placeholder="e.g. Seal weeping or bearing discoloration">
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0">
+            <button type="button" class="btn-secondary" onclick="document.getElementById('camera-input').click()">📷 Take Photo</button>
+            <button type="button" class="btn-secondary" onclick="document.getElementById('gallery-input').click()">▧ Choose Photo</button>
+            <button type="button" class="btn-primary" id="photo-analyze" disabled>Analyze &amp; Mail Request</button>
+          </div>
+          <label class="checkbox-row"><input type="checkbox" id="photo-mail-check" checked> Mail photo attachment &amp; report to <span class="recipient-inline">mithunkkk@gmail.com</span></label>
+          <input class="hidden-file" id="camera-input" type="file" accept="image/*" capture="environment">
+          <input class="hidden-file" id="gallery-input" type="file" accept="image/*">
+          <img class="photo-preview" id="photo-preview" alt="Selected equipment photo preview">
+          <div id="photo-result" class="result-box">Choose or capture a photo (JPEG, PNG, or WebP up to 10 MB) to start.</div>
+        </section>
+      </section>
+
+      <!-- 5. FAULT DIAGNOSIS VIEW -->
+      <section class="view-panel" id="view-faults">
+        <section class="card">
+          <h2>Historical Fault &amp; Maintenance Log Diagnosis</h2>
+          <p class="card-sub">Search historical incidents in <code>maintenance_log.csv</code> by symptom, error, or equipment tag.</p>
+          <form id="fault-form" style="display:flex;gap:10px;flex-wrap:wrap">
+            <input id="fault-symptom" type="text" style="flex:1;min-width:240px;border:1px solid #aebfc8;border-radius:7px;padding:9px 11px" placeholder="e.g. seal leakage, bearing temperature high, tripped motor" required>
+            <button type="submit" class="btn-primary">Search Incidents</button>
+          </form>
+          <div id="fault-results" style="margin-top:14px"></div>
+        </section>
+      </section>
+
+      <!-- 6. WORK ORDERS & LOTO VIEW -->
+      <section class="view-panel" id="view-workorders">
+        <div class="two-col">
+          <section class="card">
+            <h2>Create Maintenance Work Order</h2>
+            <p class="card-sub">Persists to SQLite, exports PDF, and optionally mails the PDF to <strong class="recipient-inline">mithunkkk@gmail.com</strong>.</p>
+            <form id="wo-form">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="wo-asset">Asset / Tag</label>
+                  <input id="wo-asset" type="text" placeholder="e.g. Pump P-101" required>
+                </div>
+                <div class="field">
+                  <label for="wo-priority">Priority</label>
+                  <select id="wo-priority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                    <option value="critical">Critical</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="wo-issue">Reported issue</label>
+                  <input id="wo-issue" type="text" placeholder="e.g. Mechanical seal leakage exceeding 10 drops/min" required>
+                </div>
+                <div class="field full">
+                  <label for="wo-observations">Field observations</label>
+                  <textarea id="wo-observations" rows="3" placeholder="Vibration readings, leak rate, isolation status…"></textarea>
+                </div>
+              </div>
+              <label class="checkbox-row"><input type="checkbox" id="wo-mail-check" checked> Mail Work Order PDF to <span class="recipient-inline">mithunkkk@gmail.com</span></label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="submit" class="btn-primary">Create Work Order</button>
+                <button type="button" class="btn-secondary" id="wo-pdf-btn">Download Draft PDF</button>
+              </div>
+            </form>
+            <div id="wo-result"></div>
+          </section>
+
+          <section class="card">
+            <h2>Pre-Work LOTO &amp; PPE Safety Sign-Off</h2>
+            <p class="card-sub">Verify isolation, zero energy, and PPE before starting intrusive maintenance.</p>
+            <form id="loto-form">
+              <div class="field">
+                <label for="loto-asset">Equipment / Asset</label>
+                <input id="loto-asset" type="text" placeholder="e.g. Motor M-101 / Pump P-101" required>
+              </div>
+              <label class="checkbox-row"><input type="checkbox" id="loto-check-1" required> Personal Lockout / Tagout (LOTO) applied</label>
+              <label class="checkbox-row"><input type="checkbox" id="loto-check-2" required> Zero energy &amp; zero pressure verified with approved tester</label>
+              <label class="checkbox-row"><input type="checkbox" id="loto-check-3" required> Required PPE worn (safety glasses, gloves, footwear)</label>
+              <div class="field">
+                <label for="loto-notes">Verification notes</label>
+                <input id="loto-notes" type="text" placeholder="Lock tag number or tester ID">
+              </div>
+              <button type="submit" class="btn-primary">Record Safety Sign-Off</button>
+            </form>
+            <div id="loto-list" style="margin-top:12px"></div>
+          </section>
+        </div>
+
+        <section class="card">
+          <div class="cardhead"><strong>Work Orders Queue</strong><button type="button" onclick="loadWorkOrders()">Refresh</button></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>ID</th><th>Asset</th><th>Plant</th><th>Priority</th><th>Issue</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="wo-table-body"><tr><td colspan="7">Loading work orders…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- 7. DASHBOARD & MAIL LOG VIEW -->
+      <section class="view-panel" id="view-dashboard">
+        <div class="kpi-grid">
+          <div class="kpi"><small>Indexed Docs</small><strong id="kpi-docs">—</strong></div>
+          <div class="kpi"><small>Queries Logged</small><strong id="kpi-queries">—</strong></div>
+          <div class="kpi"><small>Open Work Orders</small><strong id="kpi-wo">—</strong></div>
+          <div class="kpi"><small>Emails Sent / Logged</small><strong id="kpi-emails">—</strong></div>
+        </div>
+
+        <div class="two-col">
+          <section class="card">
+            <div class="cardhead"><strong>Integration &amp; Mail Health</strong><button type="button" class="btn-secondary" id="test-email-btn">Send Test Email</button></div>
+            <div id="integration-list" class="callout">Loading configuration…</div>
+            <div id="test-email-result"></div>
+          </section>
+
+          <section class="card">
+            <div class="cardhead"><strong>Operations &amp; Top Queries</strong><button type="button" onclick="loadDashboard()">Refresh</button></div>
+            <div id="top-queries-list" class="callout">No queries logged yet.</div>
+          </section>
+        </div>
+
+        <section class="card">
+          <div class="cardhead"><strong>Email Outbox &amp; Request Audit (<span class="recipient-inline">mithunkkk@gmail.com</span>)</strong><button type="button" onclick="loadEmails()">Refresh</button></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Time</th><th>Category</th><th>Recipient</th><th>Subject</th><th>Attachment</th><th>Status</th></tr></thead>
+              <tbody id="email-table-body"><tr><td colspan="6">Loading email outbox…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+</div>
+
+<nav class="mobile-nav" aria-label="Mobile navigation">
+  <button type="button" class="active" data-view="assistant"><span class="ico">◈</span>Ask</button>
+  <button type="button" data-view="call"><span class="ico">📞</span>Call</button>
+  <button type="button" data-view="documents"><span class="ico">▤</span>Data</button>
+  <button type="button" data-view="photo"><span class="ico">📷</span>Photo</button>
+  <button type="button" data-view="workorders"><span class="ico">▣</span>Orders</button>
+</nav>
+
+<section class="corner-panel" id="corner-panel" aria-label="Quick assistant" hidden>
+  <header class="corner-head">
+    <div class="corner-title"><span class="corner-botmark">F</span><span><b>Plant assistant</b><small>Quick grounded Q&amp;A</small></span></div>
+    <button class="corner-close" id="corner-close" type="button" aria-label="Close assistant">×</button>
+  </header>
+  <div class="corner-messages" id="corner-messages" aria-live="polite">
+    <div class="corner-message">Hi. Ask about Pump P-101, motor isolation, chemical handling, or switch to Call Assistant for hands-free voice support.</div>
+  </div>
+  <form class="corner-compose" id="corner-form">
+    <input id="corner-question" aria-label="Message the plant assistant" placeholder="Ask a quick question…" maxlength="1000" required>
+    <button type="submit">Send</button>
+  </form>
+</section>
+<button class="corner-launcher" id="corner-launcher" type="button" aria-label="Open plant assistant" aria-controls="corner-panel" aria-expanded="false">AI</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./assets/app.js"></script>
+</body>
+</html>
